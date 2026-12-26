@@ -1,7 +1,8 @@
 /**
- * assets/atlas-nav.js — Động Cơ Bản Đồ Cây Tri Thức Atlas v4.4 (Dùng Chung 100% Hệ 9 Môn 6A03)
- * Chuẩn Global Skill sgk-to-web v4.4 (Monolithic Continuous Rail 100vh + Resizable Bounded Sidebar 256-390px +
- * Tủ sách 9 Môn 3×3 kiểu Start Menu với 1 nút ⊞ duy nhất, 9 Huy hiệu SVG & sao ⭐ sống cùng miền +
+ * assets/atlas-nav.js — Động Cơ Bản Đồ Cây Tri Thức Atlas v4.4.1 (Dùng Chung 100% Hệ 9 Môn 6A03)
+ * Chuẩn Global Skill sgk-to-web v4.4.1 (Monolithic Continuous Rail 100vh + Resizable Bounded Sidebar 256-390px +
+ * Tủ sách 9 Môn 3×3 Child-UX: 1 thanh Dock duy nhất có chữ rõ [⊞ Đổi môn học · 9 môn ▴] ở chân Sidebar +
+ * nút [⊞ 9 môn] khi thu gọn/Mobile + 9 Huy hiệu SVG & sao ⭐ sống cùng miền +
  * Nút Ẩn/Hiện Sidebar 2 trạng thái động chuẩn Antigravity [Tô đặc/Rỗng + Hover mũi tên ‹/› + Ctrl+\] +
  * Quick Lesson Picker v4.3 + Smart Search Ctrl+K + Breadcrumb 4 tầng + Bottom Pager).
  */
@@ -588,12 +589,9 @@
 
     var html =
       '<div class="khtn-sidebar-head">' +
-        '<div class="khtn-sidebar-head-left">' +
-          '<button type="button" id="atlasLauncherBtn" class="khtn-sidebar-icon-btn khtn-launcher-trigger" aria-label="Mở Tủ sách 9 Môn lớp 6A03 (Alt+M)" aria-haspopup="dialog" aria-expanded="false" title="Tủ sách 9 Môn lớp 6A03 (Alt+M)">' + SVG_APPS + '</button>' +
-          '<a href="index.html" class="khtn-sidebar-brand" title="Về trang chủ ' + escapeHtml(SUBJECT_TITLE) + '">' +
-            '<span class="truncate">' + SUBJECT_TITLE + ' · ' + SUBJECT_CLASS + '</span>' +
-          '</a>' +
-        '</div>' +
+        '<a href="index.html" class="khtn-sidebar-brand" title="Về trang chủ ' + escapeHtml(SUBJECT_TITLE) + '">' +
+          '<span aria-hidden="true">🧭</span><span class="truncate">' + SUBJECT_TITLE + ' · ' + SUBJECT_CLASS + '</span>' +
+        '</a>' +
         '<button type="button" id="atlasCollapseBtn" class="khtn-sidebar-icon-btn khtn-sb-toggle khtn-sb-toggle-close khtn-sidebar-collapse-desktop" aria-label="Thu gọn Cây Tri Thức (Ctrl+\\)" title="Thu gọn Cây Tri Thức (Ctrl+\\)">' + SVG_PANEL_CLOSE + '</button>' +
         '<button type="button" id="atlasMobileClose" class="khtn-sidebar-icon-btn khtn-sidebar-close-mobile" aria-label="Đóng bản đồ">' + SVG_CLOSE + '</button>' +
       '</div>' +
@@ -625,6 +623,20 @@
     }
 
     html += '</nav>';
+
+    html +=
+      '<div class="khtn-launcher-dock" aria-label="Tủ sách đổi môn học lớp 6A03">' +
+        '<button type="button" id="atlasLauncherBtn" class="khtn-launcher-dock-btn" aria-label="Mở Tủ sách ' + ECOSYSTEM_6A03.length + ' Môn lớp 6A03 (Alt+M)" aria-haspopup="dialog" aria-expanded="false" title="Mở Tủ sách ' + ECOSYSTEM_6A03.length + ' Môn lớp 6A03 (Alt+M)">' +
+          '<span class="khtn-launcher-dock-left">' +
+            '<span class="khtn-launcher-dock-ico" aria-hidden="true">' + SVG_APPS + '</span>' +
+            '<span class="khtn-launcher-dock-label">Đổi môn học</span>' +
+          '</span>' +
+          '<span class="khtn-launcher-dock-right">' +
+            '<span class="khtn-launcher-dock-badge khtn-nums">' + ECOSYSTEM_6A03.length + ' môn</span>' +
+            '<span class="khtn-launcher-dock-caret" aria-hidden="true">▴</span>' +
+          '</span>' +
+        '</button>' +
+      '</div>';
     return html;
   }
 
@@ -826,6 +838,7 @@
     function applySidebarWidth(w, savePref) {
       var clamped = clampSidebarWidth(w);
       shell.style.setProperty('--sidebar-width', clamped + 'px');
+      document.documentElement.style.setProperty('--sidebar-width', clamped + 'px');
       resizer.setAttribute('aria-valuenow', String(clamped));
       resizer.setAttribute('aria-valuemin', String(MIN_SIDEBAR_WIDTH));
       resizer.setAttribute('aria-valuemax', String(getMaxSidebarWidth()));
@@ -944,16 +957,6 @@
       var topLeft = document.createElement('div');
       topLeft.className = 'khtn-topbar-left';
 
-      var topLauncherBtn = document.createElement('button');
-      topLauncherBtn.type = 'button';
-      topLauncherBtn.id = 'atlasTopLauncherBtn';
-      topLauncherBtn.className = 'khtn-sidebar-icon-btn khtn-launcher-trigger khtn-top-launcher-btn';
-      topLauncherBtn.setAttribute('aria-label', 'Mở Tủ sách 9 Môn lớp 6A03 (Alt+M)');
-      topLauncherBtn.setAttribute('aria-haspopup', 'dialog');
-      topLauncherBtn.setAttribute('aria-expanded', 'false');
-      topLauncherBtn.setAttribute('title', 'Tủ sách 9 Môn lớp 6A03 (Alt+M)');
-      topLauncherBtn.innerHTML = SVG_APPS;
-
       var menuBtn = document.createElement('button');
       menuBtn.type = 'button';
       menuBtn.id = 'atlasMenuBtn';
@@ -962,19 +965,29 @@
       menuBtn.setAttribute('title', 'Mở Cây Tri Thức (Ctrl+\\)');
       menuBtn.innerHTML = SVG_PANEL_OPEN;
 
+      var topLauncherBtn = document.createElement('button');
+      topLauncherBtn.type = 'button';
+      topLauncherBtn.id = 'atlasTopLauncherBtn';
+      topLauncherBtn.className = 'khtn-top-launcher-btn';
+      topLauncherBtn.setAttribute('aria-label', 'Mở Tủ sách ' + ECOSYSTEM_6A03.length + ' Môn lớp 6A03 (Alt+M)');
+      topLauncherBtn.setAttribute('aria-haspopup', 'dialog');
+      topLauncherBtn.setAttribute('aria-expanded', 'false');
+      topLauncherBtn.setAttribute('title', 'Mở Tủ sách ' + ECOSYSTEM_6A03.length + ' Môn lớp 6A03 (Alt+M)');
+      topLauncherBtn.innerHTML = SVG_APPS + '<span class="khtn-top-launcher-text">' + ECOSYSTEM_6A03.length + ' môn</span>';
+
       topBreadcrumbEl = document.createElement('nav');
       topBreadcrumbEl.id = 'khtnTopBreadcrumb';
       topBreadcrumbEl.className = 'khtn-top-breadcrumb';
       topBreadcrumbEl.setAttribute('aria-label', 'Vị trí hiện tại');
       topBreadcrumbEl.innerHTML = renderTopBreadcrumbHTML();
 
-      topLeft.appendChild(topLauncherBtn);
       topLeft.appendChild(menuBtn);
+      topLeft.appendChild(topLauncherBtn);
       topLeft.appendChild(topBreadcrumbEl);
       headerInner.insertBefore(topLeft, headerInner.firstChild);
 
       topLauncherBtn.addEventListener('click', function () {
-        toggleSubjectLauncher();
+        toggleSubjectLauncher('top');
       });
 
       var actions = headerInner.querySelector('.khtn-header-actions');
@@ -1498,7 +1511,7 @@
       body.innerHTML = groupedHtml;
     }
 
-    function openSubjectLauncher() {
+    function openSubjectLauncher(source) {
       closeSearchModal();
       closeLessonPicker();
       toggleMobileDrawer(false);
@@ -1539,22 +1552,24 @@
         var closeBtn = document.getElementById('khtnLauncherClose');
         if (closeBtn) closeBtn.addEventListener('click', closeSubjectLauncher);
       }
+      var fromDock = (source === 'dock') || (!source && window.innerWidth >= 1024 && !shell.classList.contains('is-collapsed'));
+      modal.classList.toggle('from-dock', fromDock);
       renderSubjectLauncherBody();
       modal.classList.add('is-open');
       setLauncherTriggerState(true);
     }
 
-    function toggleSubjectLauncher() {
+    function toggleSubjectLauncher(source) {
       var modal = document.getElementById('khtnSubjectLauncherModal');
       if (modal && modal.classList.contains('is-open')) closeSubjectLauncher();
-      else openSubjectLauncher();
+      else openSubjectLauncher(source);
     }
 
     setCollapsed(startCollapsed, false);
 
     function bindSidebarEvents() {
       var launchBtn = document.getElementById('atlasLauncherBtn');
-      if (launchBtn) launchBtn.addEventListener('click', function () { toggleSubjectLauncher(); });
+      if (launchBtn) launchBtn.addEventListener('click', function () { toggleSubjectLauncher('dock'); });
       var colBtn = document.getElementById('atlasCollapseBtn');
       if (colBtn) colBtn.addEventListener('click', function () { setCollapsed(true, true); });
       var mobClose = document.getElementById('atlasMobileClose');
