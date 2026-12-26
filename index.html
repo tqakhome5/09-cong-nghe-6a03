@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="cong_nghe_6_theme" />
+  <title>Công nghệ 6 — Bản đồ Tri thức &amp; Học liệu Tương tác (Lớp 6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <style>
+    .cn-progress-track { height: 8px; border-radius: 999px; background-color: var(--surface-soft); border: 1px solid var(--border); overflow: hidden; }
+    .cn-progress-fill { height: 100%; width: 0%; border-radius: 999px; background-color: var(--cn-ch1); transition: width 320ms var(--ease-out); }
+    .cn-ch-card { transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out); }
+    .cn-ch-card:hover { transform: translateY(-2px); }
+    .cn-ch-link {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+      min-height: 44px; padding: 0.5rem 0.95rem; border-radius: var(--radius-ctrl);
+      font-size: 0.9375rem; font-weight: 700; text-decoration: none;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+    .cn-ch-link-primary { background-color: var(--surface-soft); border: 1px solid var(--border); color: var(--ink); }
+    .cn-ch-link-primary:hover { border-color: var(--card-accent, var(--cn-ch1)); background-color: var(--card-accent-soft, var(--cn-ch1-soft)); color: var(--card-accent, var(--cn-ch1)); }
+    .cn-ch-link-lab { background-color: transparent; border: 1px solid var(--border); color: var(--muted); }
+    .cn-ch-link-lab:hover { border-color: var(--card-accent, var(--cn-ch1)); color: var(--ink); background-color: var(--surface-soft); }
+    .cn-arena-cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      min-height: 44px; padding: 0.625rem 1.15rem; border-radius: var(--radius-ctrl);
+      background-color: var(--active-beacon); color: #FFFFFF; font-size: 0.9375rem; font-weight: 700;
+      text-decoration: none; white-space: nowrap;
+      transition: opacity 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+    html.dark .cn-arena-cta { color: #0E151E; }
+    .cn-arena-cta:hover { opacity: 0.92; transform: translateY(-1px); }
+    .cn-resume-btn, .cn-picker-btn { min-height: 44px; padding: 0.55rem 1rem; font-size: 0.9375rem; }
+
+    /* Mindmap Công nghệ 6 — tự thích ứng 100% Light & Dark Mode */
+    .cn-mm-node { cursor: pointer; transition: transform 180ms var(--ease-out), filter 180ms var(--ease-out); transform-box: fill-box; transform-origin: center; }
+    .cn-mm-node:hover, .cn-mm-node:focus-visible { transform: translateY(-2px); filter: drop-shadow(0 6px 12px rgba(15, 23, 42, 0.14)); outline: none; }
+    html.dark .cn-mm-node:hover, html.dark .cn-mm-node:focus-visible { filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.52)); }
+    .cn-mm-node rect { transition: stroke-width 180ms var(--ease-out); }
+    .cn-mm-node:hover rect { stroke-width: 2.6; }
+    .cn-mm-ch1-bg { fill: var(--cn-ch1-soft); stroke: var(--cn-ch1); }
+    .cn-mm-ch1-ink { fill: var(--cn-ch1); }
+    .cn-mm-ch2-bg { fill: var(--cn-ch2-soft); stroke: var(--cn-ch2); }
+    .cn-mm-ch2-ink { fill: var(--cn-ch2); }
+    .cn-mm-ch3-bg { fill: var(--cn-ch3-soft); stroke: var(--cn-ch3); }
+    .cn-mm-ch3-ink { fill: var(--cn-ch3); }
+    .cn-mm-ch4-bg { fill: var(--cn-ch4-soft); stroke: var(--cn-ch4); }
+    .cn-mm-ch4-ink { fill: var(--cn-ch4); }
+    .cn-mm-core-bg { fill: var(--surface); stroke: var(--cn-ch1); }
+    .cn-mm-arena-bg { fill: var(--surface); stroke: var(--active-beacon); }
+    .cn-mm-arena-ink { fill: var(--active-beacon); }
+    .cn-mm-ink { fill: var(--ink); }
+    .cn-mm-muted { fill: var(--muted); }
+    .cn-mm-arrow { stroke: var(--muted); fill: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cn-progress-fill, .cn-ch-card, .cn-ch-link, .cn-arena-cta, .cn-mm-node, .cn-mm-node rect { transition: none; }
+      .cn-ch-card:hover, .cn-arena-cta:hover, .cn-mm-node:hover { transform: none; }
+    }
+  </style>
+</head>
+<body class="khtn-page" data-subject="cong-nghe">
+  <header class="khtn-header">
+    <div class="khtn-header-inner">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="font-extrabold text-base truncate" style="color: var(--cn-ch1);">⚙️ Công nghệ 6 · Lớp 6A03</span>
+      </div>
+      <div class="khtn-header-actions">
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-pressed="false" title="Chuyển giao diện Sáng / Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeLabel" class="khtn-btn-text">Tối</span>
+        </button>
+        <button id="shareBtn" type="button" class="khtn-icon-btn khtn-icon-btn-accent" onclick="copyShareLink('shareBtn')" title="Sao chép đường dẫn trang chủ">
+          <span aria-hidden="true">🔗</span>
+          <span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- Khối 1: Đầu trang, Tiến độ sống & Thẻ Học tiếp -->
+    <section class="khtn-surface p-5 sm:p-6 space-y-5" style="border-top: 3px solid var(--cn-ch1);" aria-label="Tổng quan và tiến độ học tập">
+      <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+        <div class="space-y-2 khtn-prose">
+          <h1 class="text-2xl sm:text-3xl font-extrabold">Công nghệ 6 — Kết nối tri thức với cuộc sống</h1>
+          <p class="text-base khtn-muted">
+            Khải và các bạn lớp 6A03 cùng nắm chắc <strong>Nguyên lý gốc</strong> đứng sau 4 mảng công nghệ quen thuộc trong gia đình: ngôi nhà thông minh, bữa ăn khoa học, trang phục hài hoà và đồ dùng điện 220 V an toàn.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <a id="homeResumeLink" href="chuong-01-nha-o.html?bai=1#ly-thuyet" class="khtn-cta cn-resume-btn max-w-full">
+            <span aria-hidden="true">▶️</span>
+            <span id="homeResumeText" class="truncate max-w-[260px]">Học tiếp: Bài 1 · Nhà ở</span>
+          </a>
+          <button id="homeLessonPickerBtn" type="button" class="khtn-cta-subtle cn-picker-btn">
+            <span aria-hidden="true">⚡</span>
+            <span>Chọn nhanh 14 bài</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Thanh Tiến độ sống đọc từ window.SubjectProgress -->
+      <div class="pt-4 border-t khtn-divider space-y-3">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="space-y-0.5">
+            <div class="text-sm font-medium khtn-muted">Sao 4 Chương</div>
+            <div id="homeStarsVal" class="text-base font-extrabold khtn-nums" style="color: var(--cn-ch1);">0 / 20 ⭐</div>
+          </div>
+          <div class="space-y-0.5">
+            <div class="text-sm font-medium khtn-muted">Ôn nhanh 5 phút</div>
+            <div id="homeLessonsVal" class="text-base font-extrabold khtn-nums" style="color: var(--cn-ch2);">0 / 14 ✓</div>
+          </div>
+          <div class="space-y-0.5">
+            <div class="text-sm font-medium khtn-muted">Thi thử cao nhất</div>
+            <div id="homeBestScoreVal" class="text-base font-extrabold khtn-nums" style="color: var(--cn-ch4);">-- / 10đ</div>
+          </div>
+          <div class="space-y-0.5">
+            <div class="text-sm font-medium khtn-muted">Cấp bậc hiện tại</div>
+            <div id="homeRankVal" class="text-base font-extrabold">🧭 Tân binh</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="cn-progress-track flex-1" role="progressbar" aria-label="Tiến độ tinh thông môn Công nghệ 6" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="homeProgressBar">
+            <div id="homeProgressFill" class="cn-progress-fill"></div>
+          </div>
+          <span id="homeProgressPct" class="text-sm font-bold khtn-nums khtn-muted shrink-0">0%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Khối 2: Bản đồ Cây Tri Thức SVG tương tác -->
+    <section class="space-y-3" aria-label="Bản đồ Cây Tri Thức 4 Chương">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-xl font-extrabold">Bản đồ Cây Tri Thức Công nghệ 6</h2>
+        <span class="text-sm font-medium khtn-muted">Bấm vào từng chương hoặc Đấu trường Tổng ôn ngay trên sơ đồ</span>
+      </div>
+
+      <div class="khtn-mindmap-stage">
+        <svg viewBox="0 0 880 340" class="w-full h-auto block" role="img" aria-label="Bản đồ 4 Chương Công nghệ 6">
+          <defs>
+            <marker id="cnArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--muted)"></path>
+            </marker>
+            <marker id="cnArrowAccent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--cn-ch1)"></path>
+            </marker>
+          </defs>
+
+          <!-- Vòng tuần hoàn nhân–quả gia đình: Nhà ở → Thực phẩm → Trang phục → Đồ dùng điện → Nhà thông minh -->
+          <path d="M 278 58 Q 440 28 598 58" class="cn-mm-arrow" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#cnArrow)"></path>
+          <text x="440" y="25" text-anchor="middle" font-size="12.5" font-weight="700" class="mm-bridge-text">① Gian bếp &amp; dinh dưỡng</text>
+
+          <path d="M 604 114 C 522 152, 358 188, 280 224" class="cn-mm-arrow" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#cnArrow)"></path>
+          <path d="M 278 282 Q 440 314 598 282" class="cn-mm-arrow" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#cnArrow)"></path>
+          <text x="440" y="328" text-anchor="middle" font-size="12.5" font-weight="700" class="mm-bridge-text">③ Nấu ăn &amp; giặt là bằng đồ điện 220 V</text>
+
+          <path d="M 604 224 C 522 188, 358 152, 280 114" fill="none" stroke="var(--cn-ch1)" stroke-width="1.9" marker-end="url(#cnArrowAccent)"></path>
+
+          <!-- Đường nối từ nút Đấu trường xuống Tâm bản đồ -->
+          <line x1="440" y1="98" x2="440" y2="122" stroke="var(--active-beacon)" stroke-width="2" stroke-dasharray="3 3"></line>
+
+          <!-- Nút Đấu trường Tổng ôn ở đỉnh tâm -->
+          <a href="cong-nghe-tong-quan-on-thi.html" class="cn-mm-node" aria-label="Mở Đấu trường Tổng ôn 10 điểm">
+            <rect x="326" y="54" width="228" height="44" rx="22" class="cn-mm-arena-bg" stroke-width="2"></rect>
+            <text x="440" y="81" text-anchor="middle" font-size="14" font-weight="800" class="cn-mm-arena-ink">🏆 Đấu trường Tổng ôn 10đ</text>
+          </a>
+
+          <!-- Tâm bản đồ: Công nghệ trong gia đình -->
+          <g aria-label="Công nghệ trong gia đình lớp 6">
+            <rect x="316" y="122" width="248" height="106" rx="18" class="cn-mm-core-bg" stroke-width="2.4"></rect>
+            <text x="440" y="156" text-anchor="middle" font-size="15.5" font-weight="800" class="cn-mm-ink">CÔNG NGHỆ</text>
+            <text x="440" y="179" text-anchor="middle" font-size="15.5" font-weight="800" class="cn-mm-ch1-ink">TRONG GIA ĐÌNH</text>
+            <text x="440" y="206" text-anchor="middle" font-size="13" font-weight="600" class="cn-mm-muted">Lớp 6 · 4 Chương · 14 Bài SGK</text>
+          </g>
+          <text x="440" y="252" text-anchor="middle" font-size="12.5" font-weight="700" class="mm-bridge-text">↻ Khép vòng Ngôi nhà thông minh</text>
+
+          <!-- Chương I: Trái trên -->
+          <a href="chuong-01-nha-o.html" class="cn-mm-node" aria-label="Mở Chương I: Nhà ở">
+            <rect x="20" y="34" width="254" height="104" rx="14" class="cn-mm-ch1-bg" stroke-width="2"></rect>
+            <text x="38" y="65" font-size="16" font-weight="800" class="cn-mm-ch1-ink">🏠 Chương I · Nhà ở</text>
+            <text x="38" y="90" font-size="13.5" font-weight="700" class="cn-mm-ink">Bài 1–3 · Nhà thông minh</text>
+            <text x="38" y="114" font-size="12.5" font-weight="500" class="cn-mm-muted">Cấu tạo, xây dựng &amp; tiết kiệm điện</text>
+          </a>
+
+          <!-- Chương II: Phải trên -->
+          <a href="chuong-02-bao-quan-va-che-bien-thuc-pham.html" class="cn-mm-node" aria-label="Mở Chương II: Thực phẩm">
+            <rect x="606" y="34" width="254" height="104" rx="14" class="cn-mm-ch2-bg" stroke-width="2"></rect>
+            <text x="624" y="65" font-size="16" font-weight="800" class="cn-mm-ch2-ink">🥗 Chương II · Thực phẩm</text>
+            <text x="624" y="90" font-size="13.5" font-weight="700" class="cn-mm-ink">Bài 4–6 · Dinh dưỡng &amp; Bếp</text>
+            <text x="624" y="114" font-size="12.5" font-weight="500" class="cn-mm-muted">5 nhóm chất, bảo quản &amp; tính kcal</text>
+          </a>
+
+          <!-- Chương III: Trái dưới -->
+          <a href="chuong-03-trang-phuc-va-thoi-trang.html" class="cn-mm-node" aria-label="Mở Chương III: Trang phục">
+            <rect x="20" y="202" width="254" height="104" rx="14" class="cn-mm-ch3-bg" stroke-width="2"></rect>
+            <text x="38" y="233" font-size="16" font-weight="800" class="cn-mm-ch3-ink">👕 Chương III · Trang phục</text>
+            <text x="38" y="258" font-size="13.5" font-weight="700" class="cn-mm-ink">Bài 7–9 · Phối đồ &amp; Giặt là</text>
+            <text x="38" y="282" font-size="12.5" font-weight="500" class="cn-mm-muted">Chất liệu vải, vòng màu &amp; nhãn áo</text>
+          </a>
+
+          <!-- Chương IV: Phải dưới -->
+          <a href="chuong-04-do-dung-dien-trong-gia-dinh.html" class="cn-mm-node" aria-label="Mở Chương IV: Đồ dùng điện">
+            <rect x="606" y="202" width="254" height="104" rx="14" class="cn-mm-ch4-bg" stroke-width="2"></rect>
+            <text x="624" y="233" font-size="16" font-weight="800" class="cn-mm-ch4-ink">⚡ Chương IV · Đồ dùng điện</text>
+            <text x="624" y="258" font-size="13.5" font-weight="700" class="cn-mm-ink">Bài 10–14 · 220 V &amp; An toàn</text>
+            <text x="624" y="282" font-size="12.5" font-weight="500" class="cn-mm-muted">Đèn LED, nồi cơm &amp; bếp hồng ngoại</text>
+          </a>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Khối 3: Lưới 4 Thẻ Chương (2x2 Desktop) + Cửa vào Nổi bật Đấu trường Tổng ôn -->
+    <section class="space-y-4" aria-label="4 Chương Công nghệ 6 và Đấu trường Tổng ôn">
+      <h2 class="text-xl font-extrabold">4 Chương Trọng Tâm &amp; Đấu Trường Ôn Thi</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Chương I -->
+        <article class="khtn-surface cn-ch-card p-5 flex flex-col justify-between gap-4" style="border-top: 3px solid var(--cn-ch1); --card-accent: var(--cn-ch1); --card-accent-soft: var(--cn-ch1-soft);">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-lg font-extrabold" style="color: var(--cn-ch1);">🏠 Chương I · Nhà ở</h3>
+              <span id="ch01Progress" class="text-sm font-bold khtn-nums shrink-0" style="color: var(--cn-ch1);">0/5 ⭐ · 0/3 ✓</span>
+            </div>
+            <p class="text-base khtn-muted">
+              Tìm hiểu cấu tạo, vật liệu, 3 bước xây nhà và chu trình tự động giúp ngôi nhà thông minh, an toàn, tiết kiệm năng lượng.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="chuong-01-nha-o.html" class="cn-ch-link cn-ch-link-primary">📖 Vào Chương →</a>
+            <a href="chuong-01-nha-o.html#lab" class="cn-ch-link cn-ch-link-lab">🧪 Mở Lab SVG</a>
+          </div>
+        </article>
+
+        <!-- Chương II -->
+        <article class="khtn-surface cn-ch-card p-5 flex flex-col justify-between gap-4" style="border-top: 3px solid var(--cn-ch2); --card-accent: var(--cn-ch2); --card-accent-soft: var(--cn-ch2-soft);">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-lg font-extrabold" style="color: var(--cn-ch2);">🥗 Chương II · Thực phẩm</h3>
+              <span id="ch02Progress" class="text-sm font-bold khtn-nums shrink-0" style="color: var(--cn-ch2);">0/5 ⭐ · 0/3 ✓</span>
+            </div>
+            <p class="text-base khtn-muted">
+              Nắm vững 5 nhóm chất dinh dưỡng, nhiệt độ bảo quản tủ lạnh, 6 cách chế biến và tự tính mâm cơm cân đối kcal.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="chuong-02-bao-quan-va-che-bien-thuc-pham.html" class="cn-ch-link cn-ch-link-primary">📖 Vào Chương →</a>
+            <a href="chuong-02-bao-quan-va-che-bien-thuc-pham.html#lab" class="cn-ch-link cn-ch-link-lab">🧪 Mở Lab SVG</a>
+          </div>
+        </article>
+
+        <!-- Chương III -->
+        <article class="khtn-surface cn-ch-card p-5 flex flex-col justify-between gap-4" style="border-top: 3px solid var(--cn-ch3); --card-accent: var(--cn-ch3); --card-accent-soft: var(--cn-ch3-soft);">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-lg font-extrabold" style="color: var(--cn-ch3);">👕 Chương III · Trang phục</h3>
+              <span id="ch03Progress" class="text-sm font-bold khtn-nums shrink-0" style="color: var(--cn-ch3);">0/5 ⭐ · 0/3 ✓</span>
+            </div>
+            <p class="text-base khtn-muted">
+              Phân biệt 3 nhóm vải sợi, phối trang phục hợp vóc dáng trên vòng 12 màu và giải mã thành thạo 15 kí hiệu giặt là.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="chuong-03-trang-phuc-va-thoi-trang.html" class="cn-ch-link cn-ch-link-primary">📖 Vào Chương →</a>
+            <a href="chuong-03-trang-phuc-va-thoi-trang.html#lab" class="cn-ch-link cn-ch-link-lab">🧪 Mở Lab SVG</a>
+          </div>
+        </article>
+
+        <!-- Chương IV -->
+        <article class="khtn-surface cn-ch-card p-5 flex flex-col justify-between gap-4" style="border-top: 3px solid var(--cn-ch4); --card-accent: var(--cn-ch4); --card-accent-soft: var(--cn-ch4-soft);">
+          <div class="space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="text-lg font-extrabold" style="color: var(--cn-ch4);">⚡ Chương IV · Đồ dùng điện</h3>
+              <span id="ch04Progress" class="text-sm font-bold khtn-nums shrink-0" style="color: var(--cn-ch4);">0/5 ⭐ · 0/5 ✓</span>
+            </div>
+            <p class="text-base khtn-muted">
+              Đọc chuẩn thông số 220 V và công suất W, so sánh độ sáng Lumen đèn LED, vận hành nồi cơm điện, bếp hồng ngoại an toàn.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a href="chuong-04-do-dung-dien-trong-gia-dinh.html" class="cn-ch-link cn-ch-link-primary">📖 Vào Chương →</a>
+            <a href="chuong-04-do-dung-dien-trong-gia-dinh.html#lab" class="cn-ch-link cn-ch-link-lab">🧪 Mở Lab SVG</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Cửa vào Nổi bật: Đấu trường Tổng ôn 10 điểm -->
+      <div class="khtn-surface p-5 flex flex-col md:flex-row md:items-center justify-between gap-4" style="border-left: 4px solid var(--active-beacon);">
+        <div class="space-y-1.5 khtn-prose">
+          <h3 class="text-lg sm:text-xl font-extrabold">🏆 Đấu trường Tổng ôn 10 điểm (Trọn bộ 4 Chương)</h3>
+          <p class="text-base khtn-muted">
+            Chinh phục Đấu Phản xạ 60 giây với chuỗi Combo Streak, lật 12 thẻ Flashcard, ôn 6 tự luận chuẩn barem và thử sức đề Thi thử 20 câu chấm điểm ngay.
+          </p>
+        </div>
+        <a href="cong-nghe-tong-quan-on-thi.html" class="cn-arena-cta shrink-0">🏆 Vào Đấu trường Tổng ôn →</a>
+      </div>
+    </section>
+
+    <!-- Khối 4: Khung chờ Mở rộng Trong Năm Học (Quiet Chrome — 0 nút/link chết) -->
+    <section class="khtn-surface-soft px-5 py-4 border khtn-divider rounded-2xl" aria-label="Không gian mở rộng trong năm học">
+      <h2 class="text-base font-extrabold">📌 Không gian Đề cương Học kì &amp; Chuyên đề Mở rộng</h2>
+      <p class="text-base khtn-muted mt-1">
+        Khi trường phát đề cương ôn thi giữa kì, cuối kì hoặc có chuyên đề giải đáp trực quan mới cho lớp 6A03, các trang ôn tập sẽ tự động gắn ngay đầu Cây Tri Thức bên trái để Khải mở học liền.
+      </p>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      var CHAPTER_META = [
+        { id: 'ch01', lessons: 3, elId: 'ch01Progress' },
+        { id: 'ch02', lessons: 3, elId: 'ch02Progress' },
+        { id: 'ch03', lessons: 3, elId: 'ch03Progress' },
+        { id: 'ch04', lessons: 5, elId: 'ch04Progress' }
+      ];
+
+      function formatScore(val) {
+        if (typeof val !== 'number' || isNaN(val)) return '-- / 10đ';
+        return String(val).replace('.', ',') + ' / 10đ';
+      }
+
+      function computeRank(pct) {
+        if (pct >= 85) return '👑 Huyền thoại 10 Điểm';
+        if (pct >= 60) return '🛡️ Chuyên gia 9+';
+        if (pct >= 30) return '⚔️ Thám hiểm';
+        return '🧭 Tân binh';
+      }
+
+      function renderLiveProgress() {
+        var api = window.SubjectProgress;
+        if (!api || !api.getAll) return;
+
+        var prog = api.getAll();
+        var lessonsMap = prog.lessons || {};
+        var tasksMap = prog.hk1Tasks || {};
+        var totalStars = 0;
+        var totalLessonsDone = 0;
+
+        CHAPTER_META.forEach(function (ch) {
+          var st = lessonsMap[ch.id] && typeof lessonsMap[ch.id].stars === 'number'
+            ? Math.min(5, Math.max(0, lessonsMap[ch.id].stars))
+            : 0;
+          totalStars += st;
+
+          var doneInCh = 0;
+          for (var i = 0; i < ch.lessons; i++) {
+            if (tasksMap['lesson-' + ch.id + '-' + i]) {
+              doneInCh += 1;
+            }
+          }
+          totalLessonsDone += doneInCh;
+
+          var chEl = document.getElementById(ch.elId);
+          if (chEl) {
+            chEl.textContent = st + '/5 ⭐ · ' + doneInCh + '/' + ch.lessons + ' ✓';
+          }
+        });
+
+        var exTongOn = api.getBestScore ? api.getBestScore('tong-on') : null;
+        var exHk1 = api.getBestScore ? api.getBestScore('hk1') : null;
+        var bestScore = null;
+        if (exTongOn && typeof exTongOn.best === 'number') bestScore = exTongOn.best;
+        if (exHk1 && typeof exHk1.best === 'number') {
+          bestScore = bestScore === null ? exHk1.best : Math.max(bestScore, exHk1.best);
+        }
+
+        // Quy đổi tiến độ thực tế 0–100% (Sao 40%, 14 Bài 5 phút 40%, Điểm Thi thử 20%)
+        var starPart = (totalStars / 20) * 40;
+        var lessonPart = (totalLessonsDone / 14) * 40;
+        var examPart = bestScore !== null ? (bestScore / 10) * 20 : 0;
+        var pct = Math.min(100, Math.round(starPart + lessonPart + examPart));
+
+        var starsEl = document.getElementById('homeStarsVal');
+        var lessonsEl = document.getElementById('homeLessonsVal');
+        var scoreEl = document.getElementById('homeBestScoreVal');
+        var rankEl = document.getElementById('homeRankVal');
+        var fillEl = document.getElementById('homeProgressFill');
+        var pctEl = document.getElementById('homeProgressPct');
+        var barEl = document.getElementById('homeProgressBar');
+
+        if (starsEl) starsEl.textContent = totalStars + ' / 20 ⭐';
+        if (lessonsEl) lessonsEl.textContent = totalLessonsDone + ' / 14 ✓';
+        if (scoreEl) scoreEl.textContent = formatScore(bestScore);
+        if (rankEl) rankEl.textContent = computeRank(pct);
+        if (fillEl) fillEl.style.width = pct + '%';
+        if (pctEl) pctEl.textContent = pct + '%';
+        if (barEl) barEl.setAttribute('aria-valuenow', String(pct));
+
+        // Thẻ Học tiếp từ getLastVisited()
+        var last = api.getLastVisited ? api.getLastVisited() : null;
+        var resumeLink = document.getElementById('homeResumeLink');
+        var resumeText = document.getElementById('homeResumeText');
+        if (last && last.href && last.href.indexOf('index.html') !== 0 && resumeLink) {
+          resumeLink.setAttribute('href', last.href);
+          if (resumeText && last.title) {
+            resumeText.textContent = 'Học tiếp: ' + last.title;
+          }
+        }
+      }
+
+      function bindActions() {
+        var pickerBtn = document.getElementById('homeLessonPickerBtn');
+        if (pickerBtn && !pickerBtn.dataset.bound) {
+          pickerBtn.dataset.bound = '1';
+          pickerBtn.addEventListener('click', function () {
+            if (window.SubjectAtlas && typeof window.SubjectAtlas.openLessonPicker === 'function') {
+              window.SubjectAtlas.openLessonPicker();
+            }
+          });
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', function () {
+          renderLiveProgress();
+          bindActions();
+        });
+      } else {
+        renderLiveProgress();
+        bindActions();
+      }
+    })();
+  </script>
+</body>
+</html>

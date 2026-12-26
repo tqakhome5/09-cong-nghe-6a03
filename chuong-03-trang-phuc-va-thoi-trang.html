@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="cong_nghe_6_theme" />
+  <title>Chương III: Trang phục và thời trang — Công nghệ 6 (6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page" data-subject="cong-nghe" data-chapter="ch03">
+  <header class="khtn-header">
+    <div class="khtn-header-inner">
+      <a href="index.html" class="khtn-back-link khtn-legacy-header-left">← Công nghệ 6</a>
+      <div class="khtn-header-actions">
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-label="Chuyển giao diện Sáng hoặc Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeLabel" class="khtn-btn-text">Tối</span>
+        </button>
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn khtn-icon-btn-accent" aria-label="Sao chép liên kết chia sẻ">
+          <span aria-hidden="true">🔗</span>
+          <span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <section class="khtn-masthead space-y-2.5" aria-label="Tiêu đề Chương III">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span class="text-sm font-extrabold" style="color: var(--page-accent);">👕 CHƯƠNG III · CÔNG NGHỆ 6 (KNTT · SGK TR. 39–53)</span>
+        <span id="chStarStatus" class="khtn-star-pill">Chưa làm Quiz (0/5 ⭐)</span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">Trang phục và thời trang</h1>
+      <p class="text-base khtn-muted khtn-prose">
+        <strong>Nguyên lý gốc:</strong> Chọn vải đúng thời tiết, phối dáng–hoạ tiết–màu sắc hài hoà theo hoàn cảnh và bảo quản quần áo bền đẹp đúng 15 kí hiệu nhãn áo.
+      </p>
+    </section>
+
+    <section id="panel-ly-thuyet" class="space-y-5" aria-label="Lý thuyết cốt lõi và Ôn nhanh 5 phút">
+      <div id="chTheoryMount" class="space-y-5"></div>
+    </section>
+
+    <section id="panel-lab" class="hidden space-y-5" aria-label="Phòng Lab tương tác Chương III">
+      <div id="labCh03Mount"></div>
+    </section>
+
+    <section id="panel-tu-luan" class="hidden space-y-5" aria-label="Bẫy hay nhầm và Tự luận tình huống">
+      <div id="chEssayMount" class="space-y-5"></div>
+    </section>
+
+    <section id="panel-quiz" class="hidden space-y-5" aria-label="Thử thách 5 sao Chương III">
+      <div id="chQuizMount" class="space-y-5"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/ch03-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var data = window.CN6_CHAPTER_LESSONS && window.CN6_CHAPTER_LESSONS.ch03;
+      if (!data || !window.ChapterEngine) return;
+      if (window.SubjectProgress && window.SubjectProgress.saveLastVisited) {
+        window.SubjectProgress.saveLastVisited({
+          href: 'chuong-03-trang-phuc-va-thoi-trang.html',
+          title: 'Chương III · Trang phục và thời trang',
+          path: 'Công nghệ 6 / Chương III'
+        });
+      }
+      data.onLabInit = function () {
+        if (window.CN6_LABS && typeof window.CN6_LABS.ch03 === 'function') {
+          window.CN6_LABS.ch03();
+        }
+      };
+      data.onLabShow = data.onLabInit;
+      window.ChapterEngine.init(data);
+    })();
+  </script>
+</body>
+</html>

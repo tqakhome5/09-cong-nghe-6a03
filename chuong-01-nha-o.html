@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="cong_nghe_6_theme" />
+  <title>Chương I: Nhà ở — Công nghệ 6 (Lớp 6A03)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+  <style>
+    @keyframes cnFanSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .cn-fan-spin {
+      animation: cnFanSpin 1.4s linear infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cn-fan-spin { animation: none; }
+    }
+  </style>
+</head>
+<body class="khtn-page" data-subject="cong-nghe" data-chapter="ch01">
+  <header class="khtn-header">
+    <div class="khtn-header-inner">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="font-extrabold text-base truncate" style="color: var(--page-accent);">🏠 Chương I · Nhà ở</span>
+      </div>
+      <div class="khtn-header-actions">
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-pressed="false" title="Chuyển giao diện Sáng / Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeLabel" class="khtn-btn-text">Tối</span>
+        </button>
+        <button id="shareBtn" type="button" class="khtn-icon-btn khtn-icon-btn-accent" onclick="copyShareLink('shareBtn')" title="Sao chép đường dẫn bài học">
+          <span aria-hidden="true">🔗</span>
+          <span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- Đầu trang Chương I gọn súc tích -->
+    <section class="khtn-surface p-5 flex flex-wrap items-center justify-between gap-4" style="border-top: 3px solid var(--page-accent);">
+      <div class="space-y-1.5 khtn-prose">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">Công nghệ 6 (KNTT) · Bài 1 – Bài 3 · SGK tr. 7–20</div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold">Chương I · Nhà ở</h1>
+        <p class="text-base khtn-muted">
+          Khải cùng khám phá <strong>Nguyên lý</strong> giúp ngôi nhà bền đẹp, an toàn và tự tiết kiệm điện qua 3 bài học SGK, Phòng Lab trực quan và Thử thách 5 sao nhé!
+        </p>
+      </div>
+      <div class="khtn-surface-soft px-4 py-2.5 rounded-xl border khtn-divider shrink-0">
+        <div class="text-sm font-semibold khtn-muted">Tiến độ Chương I</div>
+        <div id="chStarStatus" class="text-base font-extrabold khtn-nums" style="color: var(--page-accent);">Chưa làm Quiz (0/5 ⭐)</div>
+      </div>
+    </section>
+
+    <!-- Chặng ①: Lý thuyết & Không gian Ôn nhanh 5 phút 5 mảnh + Bảng Che ô -->
+    <section id="panel-ly-thuyet" class="space-y-6" aria-label="Lý thuyết và Bảng Che ô">
+      <div id="chTheoryMount" class="space-y-6"></div>
+    </section>
+
+    <!-- Chặng ②: Phòng Lab SVG Split-Workbench — Ngôi nhà Thông minh & Tiết kiệm Năng lượng -->
+    <section id="panel-lab" class="hidden space-y-5" aria-label="Phòng Lab Ngôi nhà Thông minh">
+      <div class="khtn-masthead space-y-1.5">
+        <div class="text-sm font-extrabold" style="color: var(--page-accent);">🧪 Phòng Lab Tương Tác · Chương I</div>
+        <h2 class="text-xl sm:text-2xl font-extrabold">Mô phỏng Ngôi nhà Thông minh &amp; Tiết kiệm Năng lượng</h2>
+        <p class="text-base khtn-muted">
+          Bấm đổi thời điểm trong ngày và gạt từng công tắc bên phải để quan sát ngôi nhà 2 tầng, pin mặt trời và chu trình <strong>Nhận lệnh → Xử lí → Chấp hành</strong> hoạt động trực tiếp.
+        </p>
+      </div>
+      <div id="labCh01Mount" class="khtn-lab-split"></div>
+    </section>
+
+    <!-- Chặng ③: Bẫy hay nhầm & Tự luận tình huống mở từng bước -->
+    <section id="panel-tu-luan" class="hidden space-y-6" aria-label="Bẫy và Tự luận tình huống">
+      <div id="chEssayMount" class="space-y-6"></div>
+    </section>
+
+    <!-- Chặng ④: Thử thách 5 câu kiếm 5 sao (Transfer Check) -->
+    <section id="panel-quiz" class="hidden space-y-6" aria-label="Thử thách 5 sao">
+      <div id="chQuizMount" class="space-y-6"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/ch01-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var data = window.CN6_CHAPTER_LESSONS && window.CN6_CHAPTER_LESSONS.ch01;
+      if (!data || !window.ChapterEngine) return;
+      if (window.SubjectProgress && window.SubjectProgress.markNodeVisited) {
+        window.SubjectProgress.markNodeVisited('chuong-01-nha-o.html');
+      }
+      data.onLabInit = function () {
+        if (window.CN6_LABS && typeof window.CN6_LABS.ch01 === 'function') {
+          window.CN6_LABS.ch01();
+        }
+      };
+      data.onLabShow = data.onLabInit;
+      window.ChapterEngine.init(data);
+    })();
+  </script>
+</body>
+</html>

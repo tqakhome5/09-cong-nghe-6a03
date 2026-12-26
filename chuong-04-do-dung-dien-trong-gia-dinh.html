@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="subject-theme-key" content="cong_nghe_6_theme" />
+  <title>Chương IV: Đồ dùng điện trong gia đình — Công nghệ 6 · Lớp 6A03</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Be Vietnam Pro', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="assets/theme-warm-lab.css" />
+</head>
+<body class="khtn-page" data-subject="cong-nghe" data-chapter="ch04">
+  <header class="khtn-header">
+    <div class="khtn-header-inner max-w-6xl mx-auto px-4">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="index.html" class="khtn-back-link">
+          <span aria-hidden="true">🏠</span>
+          <span class="truncate">Công nghệ 6</span>
+        </a>
+      </div>
+      <div class="khtn-header-actions">
+        <button id="shareBtn" type="button" onclick="copyShareLink('shareBtn')" class="khtn-icon-btn" title="Sao chép link bài học">
+          <span aria-hidden="true">🔗</span>
+          <span class="khtn-btn-text">Chia sẻ</span>
+        </button>
+        <button id="themeToggle" type="button" class="khtn-icon-btn" aria-pressed="false" title="Chuyển chế độ Sáng / Tối">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+          <span id="themeLabel" class="khtn-btn-text">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <!-- Tiêu đề Chương IV & Trạng thái sao bền vững -->
+    <section class="khtn-masthead" aria-label="Giới thiệu Chương IV">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1.5 khtn-prose">
+          <div class="text-sm font-extrabold" style="color: var(--page-accent);">⚡ CÔNG NGHỆ 6 (KNTT) · CHƯƠNG IV (BÀI 10–14) · LỚP 6A03</div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold leading-tight">Chương IV: Đồ dùng điện trong gia đình</h1>
+          <p class="text-base khtn-muted">
+            Làm chủ Nguyên lý gốc định mức 220 V – W, so sánh độ sáng Lumen đèn LED, sơ đồ khối Nồi cơm điện – Bếp hồng ngoại và thực hành an toàn điện.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <span id="chStarStatus" class="khtn-surface-soft px-3.5 py-2 text-sm font-extrabold khtn-nums" style="border: 1px solid var(--border); color: var(--page-accent);">
+            Chưa làm Quiz (0/5 ⭐)
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chặng 1: Lý thuyết, Ôn nhanh 5 phút (5 bài SGK) & Bảng Che ô -->
+    <section id="panel-ly-thuyet" class="space-y-6" aria-label="Lý thuyết và Ôn nhanh 5 phút Chương IV">
+      <div id="chTheoryMount" class="space-y-6"></div>
+    </section>
+
+    <!-- Chặng 2: Phòng Lab SVG Split-Workbench (Công suất điện & An toàn điện) -->
+    <section id="panel-lab" class="hidden space-y-6" aria-label="Phòng thí nghiệm Công suất và An toàn điện">
+      <div id="labCh04Mount"></div>
+    </section>
+
+    <!-- Chặng 3: Bẫy hay mất điểm & Tự luận tình huống mở từng bước -->
+    <section id="panel-tu-luan" class="hidden space-y-6" aria-label="Bẫy thi và Tự luận tình huống Chương IV">
+      <div id="chEssayMount" class="space-y-6"></div>
+    </section>
+
+    <!-- Chặng 4: Thử thách 5 sao đổi bối cảnh (Transfer Check) -->
+    <section id="panel-quiz" class="hidden space-y-6" aria-label="Thử thách 5 sao Chương IV">
+      <div id="chQuizMount" class="space-y-6"></div>
+    </section>
+  </main>
+
+  <script src="assets/common.js"></script>
+  <script src="assets/atlas-data.js"></script>
+  <script src="assets/atlas-nav.js"></script>
+  <script src="assets/chapter-engine.js"></script>
+  <script src="assets/data/ch04-data.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      var data = window.CN6_CHAPTER_LESSONS && window.CN6_CHAPTER_LESSONS.ch04;
+      if (!data || !window.ChapterEngine) return;
+
+      if (window.SubjectProgress && window.SubjectProgress.saveLastVisited) {
+        window.SubjectProgress.saveLastVisited({
+          href: 'chuong-04-do-dung-dien-trong-gia-dinh.html',
+          title: 'Chương IV · Đồ dùng điện trong gia đình',
+          path: 'Công nghệ 6 / Chương IV'
+        });
+      }
+
+      window.ChapterEngine.init({
+        id: data.id,
+        code: data.code,
+        title: data.title,
+        principleTitle: data.principleTitle,
+        principle: data.principle,
+        ttsSummary: data.ttsSummary,
+        bridge: data.bridge,
+        lessons: data.lessons,
+        formulaHeading: data.formulaHeading,
+        formulaCols: data.formulaCols,
+        formulaTable: data.formulaTable,
+        trapsHeading: data.trapsHeading,
+        traps: data.traps,
+        essaysHeading: data.essaysHeading,
+        essays: data.essays,
+        quiz: data.quiz,
+        onLabInit: function () {
+          if (window.CN6_LABS && typeof window.CN6_LABS.ch04 === 'function') {
+            window.CN6_LABS.ch04();
+          }
+        },
+        onLabShow: function () {
+          if (window.CN6_LABS && typeof window.CN6_LABS.ch04 === 'function') {
+            window.CN6_LABS.ch04();
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
