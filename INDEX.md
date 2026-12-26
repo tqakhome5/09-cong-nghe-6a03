@@ -13,7 +13,7 @@
 | 2 | Tổng ôn | Đấu trường Tổng ôn 10 điểm (4 Chương) | [cong-nghe-tong-quan-on-thi.html](cong-nghe-tong-quan-on-thi.html) | ✅ Hoàn tất | 24 câu Phản xạ 60s · 10 Quy tắc Che ô · 12 Flashcard · 6 Tự luận · 20 câu Thi thử (1.882 dòng) |
 | 3 | Tổng ôn | Dữ liệu Đấu trường Tổng ôn | [assets/data/on-thi-data.js](assets/data/on-thi-data.js) | ✅ Hoàn tất | 100% chi tiết barem 4 Chương (`window.CN6_ON_THI_DATA`) |
 | 4 | Hạ tầng | Thư viện dùng chung (Dark Mode + TTS + Share + SubjectProgress) | [assets/common.js](assets/common.js) | ✅ Sẵn sàng | Key `cong_nghe_6_theme`, TTS `< 170` ký tự, `#ttsBar` |
-| 5 | Hạ tầng | Giao diện Warm Interactive Lab v4.3 + Động cơ Atlas v4.3 | [assets/theme-warm-lab.css](assets/theme-warm-lab.css) | ✅ Sẵn sàng | 4 màu phân chương WCAG AA + `atlas-data.js` (Quick Lesson Picker 14 bài) + `atlas-nav.js` (7 môn 6A03) |
+| 5 | Hạ tầng | Giao diện Warm Interactive Lab v4.4 + Động cơ Atlas v4.4 | [assets/theme-warm-lab.css](assets/theme-warm-lab.css) | ✅ Sẵn sàng | 4 màu phân chương WCAG AA + `atlas-data.js` (14 bài) + `atlas-nav.js` v4.4 (Tủ sách 9 Môn `3×3` + Nút Ẩn/Hiện 2 trạng thái) |
 | 6 | Hạ tầng | Động cơ Chương Dùng Chung v4.3 | [assets/chapter-engine.js](assets/chapter-engine.js) | ✅ Sẵn sàng | 4 chặng bất biến + Studio Ôn nhanh 5 phút 5 mảnh + Mini-Check `✓` |
 | 7 | Hạ tầng | Quy tắc Fast-Path & GitHub Issues | [GEMINI.md](GEMINI.md) | ✅ Sẵn sàng | 6 quy tắc tối ưu tốc độ & xuất bản |
 | 8 | Thiết kế nội dung | Bản đồ Bóc tách Tri thức 5 Tầng (Nội bộ) | [00-mo-dau/CURRICULUM-MAP.md](00-mo-dau/CURRICULUM-MAP.md) | ✅ Hoàn tất | Chuẩn `sgk-to-web` v4.3 (đã chặn bởi `.gitignore`) |
