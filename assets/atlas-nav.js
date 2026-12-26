@@ -947,8 +947,11 @@
     }
 
     var topBreadcrumbEl = null;
-    var headerInner = headerEl ? headerEl.querySelector('.khtn-header-inner') : null;
+    var headerInner = headerEl ? (headerEl.querySelector('.khtn-header-inner') || headerEl.firstElementChild) : null;
     if (headerInner) {
+      if (!headerInner.classList.contains('khtn-header-inner')) {
+        headerInner.classList.add('khtn-header-inner');
+      }
       var legacyLeft = headerInner.firstElementChild;
       if (legacyLeft && !legacyLeft.classList.contains('khtn-header-actions')) {
         legacyLeft.classList.add('khtn-legacy-header-left');
@@ -990,8 +993,11 @@
         toggleSubjectLauncher('top');
       });
 
-      var actions = headerInner.querySelector('.khtn-header-actions');
-      if (actions) {
+      var actions = headerInner.querySelector('.khtn-header-actions') || (headerInner.children.length >= 2 ? headerInner.lastElementChild : null);
+      if (actions && actions !== topLeft && actions !== legacyLeft) {
+        if (!actions.classList.contains('khtn-header-actions')) {
+          actions.classList.add('khtn-header-actions');
+        }
         var searchBtn = document.createElement('button');
         searchBtn.type = 'button';
         searchBtn.id = 'atlasSearchBtn';
